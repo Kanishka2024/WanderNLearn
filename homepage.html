@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderNLearn</title>
+    <!-- Link to the external CSS file -->
+    <link rel="stylesheet" href="homepage.css">
+    <!-- Load Tailwind CSS and Three.js from CDNs -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script async src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Asynchronously load the OrbitControls library for camera control -->
+    <script async src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/controls/OrbitControls.min.js"></script>
+    <!-- Link to the external JavaScript file -->
+    <script src="homepage.js" defer></script>
+</head>
+<body class="bg-gray-900 text-white">
+
+    <!-- Home page container with a clean, centered design -->
+    <div id="home-page" class="absolute inset-0 z-50 flex flex-col items-center justify-center p-8 bg-gray-900 transition-opacity duration-700">
+        <div class="text-center space-y-6">
+            <h1 class="text-6xl font-extrabold rainbow-text animate-fade-in-down">
+              WanderNLearn
+            </h1>
+            <p class="text-xl max-w-2xl mx-auto text-gray-300 animate-fade-in delay-200">
+                A place where curious minds can explore and learn. Click on objects to discover new things!
+            </p>
+            <button id="start-btn" class="bg-teal-500 hover:bg-teal-400 text-gray-900 font-bold py-3 px-8 rounded-full shadow-lg transition-transform transform hover:scale-105 animate-fade-in delay-400">
+                Start Exploring
+            </button>
+        </div>
+    </div>
+
+    <!-- Main app container for the 3D scene -->
+    <div id="app" class="relative w-screen h-screen opacity-0">
+        <!-- The main container for the Three.js canvas -->
+        <div id="canvas-container"></div>
+        <!-- The message box for displaying information -->
+        <div id="message-box" class="p-6">
+            <button id="close-btn" aria-label="Close message">&times;</button>
+            <h3 id="message-title"></h3>
+            <p id="message-content"></p>
+        </div>
+    </div>
+
+</body>
+</html>

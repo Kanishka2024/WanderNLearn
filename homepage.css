@@ -1,0 +1,120 @@
+/* General body styling with a background image */
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    /* This is the new background image part */
+    background-image: url('homepagebg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* Ensures the image stays fixed when scrolling, though we have overflow: hidden */
+    color: #f1f5f9;
+}
+
+/* Home page styling */
+#home-page {
+    /* Use a semi-transparent background to let the image show through */
+    background-color: rgba(18, 28, 52, 0.176); 
+    transition: opacity 0.7s ease-in-out;
+    position: absolute; /* Ensures it sits on top of the body background */
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+/* New CSS for the rainbow gradient text */
+.rainbow-text {
+  background-image: linear-gradient(
+    to right,
+    #ff8a00, /* Orange */
+    #c6ab11, /* Pink */
+    #24b8bd, /* Violet */
+    #0099ff, /* Blue */
+    #00e28f /* Green */
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+}
+
+/* Main app container for the 3D canvas, hidden by default */
+#app {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    opacity: 0; /* Starts hidden, revealed by JavaScript */
+    transition: opacity 0.7s ease-in-out;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+        
+/* Spinner animation */
+.spinner {
+    border: 4px solid rgba(241, 245, 249, 0.2);
+    border-top: 4px solid #714406;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* The message box for displaying information */
+#message-box {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 90%;
+    background-color: #1e293b;
+    color: #1e66ad;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    display: none;
+    z-index: 100;
+    transition: all 0.3s ease-in-out;
+    border: 1px solid #334155;
+    text-align: center;
+}
+
+#message-box h3 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+#message-box p {
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+#close-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 1.25rem;
+    cursor: pointer;
+}  
